@@ -1,0 +1,123 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080B14">
+
+  <title>The Human Firewall | YinYangHack</title>
+  <meta name="description" content="Explore interactive cybersecurity dilemmas involving trust, access, and human decisions.">
+
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="YinYangHack home">
+      YIN<span>YANG</span>HACK
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="library.html">The Library</a>
+      <a href="human-firewall.html" aria-current="page">Human Firewall</a>
+      <a href="discussion.html">The Open Thread</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <p class="eyebrow">Interactive dilemmas</p>
+
+    <h1>The <span>Human Firewall.</span></h1>
+
+    <p class="intro">
+      Security decisions aren't always straightforward. Explore a situation,
+      consider your options, and think about the consequences.
+    </p>
+
+    <section class="section card">
+      <p class="eyebrow">Dilemma 01 · Startup security</p>
+
+      <h2>The Cofounder</h2>
+
+      <p>
+        You help run a small startup. One day, you notice that your
+        cofounder has accessed sensitive files outside their usual
+        responsibilities. You don't yet know why.
+      </p>
+
+      <p><strong>What would you do first?</strong></p>
+
+      <div class="dilemma-options">
+        <button class="button choice" data-choice="A">
+          A — Confront them immediately
+        </button>
+
+        <button class="button choice" data-choice="B">
+          B — Review access logs and verify what happened
+        </button>
+
+        <button class="button choice" data-choice="C">
+          C — Restrict their access immediately
+        </button>
+      </div>
+
+      <div id="feedback" class="section" hidden aria-live="polite">
+        <h3 id="feedback-title"></h3>
+        <p id="feedback-text"></p>
+        <button class="button" id="reset" type="button">
+          Consider another option
+        </button>
+      </div>
+    </section>
+
+    <p class="intro section">
+      There isn't always one perfect response. The goal is to understand
+      the trade-offs between evidence, trust, and protecting a system.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    YinYangHack · Exploring the human side of cybersecurity.
+  </footer>
+
+  <script>
+    const outcomes = {
+      A: {
+        title: "Communication matters — but timing matters too.",
+        text: "A direct conversation may reveal a legitimate explanation. However, confronting someone before checking the facts can create conflict or alert them before you understand the situation. Consider what evidence you need first."
+      },
+      B: {
+        title: "Verify before drawing conclusions.",
+        text: "Reviewing authorized access logs can help establish which files were accessed and when. Unusual access is not proof of malicious intent, so preserve relevant evidence and follow your organization's incident-response process."
+      },
+      C: {
+        title: "Containment can protect the startup — with trade-offs.",
+        text: "Temporarily restricting access may be appropriate if there is credible evidence of an immediate risk. But an abrupt restriction without assessing the situation can disrupt operations and damage trust. Use proportionate controls and follow an established response process."
+      }
+    };
+
+    const feedback = document.getElementById("feedback");
+    const title = document.getElementById("feedback-title");
+    const text = document.getElementById("feedback-text");
+
+    document.querySelectorAll(".choice").forEach((button) => {
+      button.addEventListener("click", () => {
+        const outcome = outcomes[button.dataset.choice];
+
+        title.textContent = outcome.title;
+        text.textContent = outcome.text;
+        feedback.hidden = false;
+        feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    document.getElementById("reset").addEventListener("click", () => {
+      feedback.hidden = true;
+    });
+  </script>
+</body>
+</html>
