@@ -24,8 +24,15 @@ body {
   min-height: 100vh;
   background: var(--background);
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', sans-serif;
   line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 a {
@@ -209,4 +216,28 @@ main {
   main {
     padding-top: 75px;
   }
+}
+
+/* YinYangHack homepage hero */
+
+.hero {
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  background-color: var(--background);
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(8, 11, 20, 0.98) 0%,
+      rgba(8, 11, 20, 0.88) 42%,
+      rgba(8, 11, 20, 0.35) 100%
+    ),
+    url("hero-background.png");
+
+  background-position: center right;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-radius: 16px;
 }
