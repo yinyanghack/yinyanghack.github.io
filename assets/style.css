@@ -255,3 +255,18 @@ main {
   position: relative;
   z-index: 1;
 }
+@media (max-width: 600px) {
+  .hero {
+    min-height: 650px;
+
+    background-size: cover, auto 85%;
+    background-position: center, 75% 65%;
+
+    padding: 45px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 9vw, 3rem);
+    max-width: 100%;
+  }
+}
