@@ -236,7 +236,7 @@ main {
     ),
     url("hero-background.png");
 
-  background-position: center right;
+  background-position: 72% 58%;
   background-size: cover;
   background-repeat: no-repeat;
   border-radius: 16px;
