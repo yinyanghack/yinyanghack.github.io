@@ -257,16 +257,16 @@ main {
 }
 @media (max-width: 600px) {
   .hero {
-    min-height: 650px;
+    min-height: 700px;
+    padding: 40px 20px;
 
-    background-size: cover, auto 85%;
-    background-position: center, 75% 65%;
-
-    padding: 45px 20px;
+    background-size: auto, 150% auto;
+    background-position: center, 65% 85%;
+    background-repeat: no-repeat;
   }
 
   .hero h1 {
-    font-size: clamp(2.4rem, 9vw, 3rem);
     max-width: 100%;
+    font-size: clamp(2.4rem, 9vw, 3rem);
   }
 }
