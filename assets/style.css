@@ -241,3 +241,6 @@ main {
   background-repeat: no-repeat;
   border-radius: 16px;
 }
+.hero h1 {
+  max-width: 760px;
+}
